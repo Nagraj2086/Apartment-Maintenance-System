@@ -26,9 +26,9 @@ class ApartmentAPIView(ViewSet):
         serializer=ApartmentSerializer(apartment)
         return Response(serializer.data,status=HTTP_200_OK)
 
-    def update(self,request,pk):
+    def partial_update(self,request,pk):
         apartment=get_object_or_404(Apartment,pk=pk)
-        serializer=ApartmentSerializer(apartment,data=request.data)
+        serializer=ApartmentSerializer(apartment,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data,status=HTTP_200_OK)
@@ -61,9 +61,9 @@ class UnitAPIView(ViewSet):
         serializer=UnitSerializer(unit)
         return Response(serializer.data,status=HTTP_200_OK)
 
-    def update(self,request,pk):
+    def partial_update(self,request,pk):
         unit=get_object_or_404(Unit,pk=pk)
-        serializer=UnitSerializer(Unit,data=request.data)
+        serializer=UnitSerializer(Unit,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data,status=HTTP_200_OK)
